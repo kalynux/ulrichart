@@ -1,0 +1,105 @@
+:root {
+    /* fonts */
+    --font-roboto: 'Roboto', sans-serif;
+    --font-salsa: 'Salsa', sans-serif;
+    --font-poppins: 'Poppins', sans-serif;
+    --font-lato: 'Lato', sans-serif;
+
+    /* colors  */
+    --nn-primary: #1f3e72;
+    --nn-secondary: rgba(255, 255, 255, 0.78);
+    --nn-black: #131110;
+    --nn-grey: #b1b1b1;
+    --nn-trans-black: #13111091;
+    --nn-trans-white: #d4d4d4a4;
+    --nn-transparent: #9796b179;
+    --nn-light-blue: #b2c1ff;
+    --nn-blue-light-gradien: linear-gradient(97.05deg, #4066ff 3.76%, #4066ff5c 100%);
+    --nn-orange-gradien: linear-gradient(270deg, #ffb978 0%, #ff922d 100%);
+    --nn-primary-gradien: linear-gradient(270deg, #4066ff 0%, #1f3e72 100%);
+    --nn-primary-gradien: linear-gradient(270deg, #4066ff 0%, #1f3e72 100%);
+    --nn-blue: #4066ff;
+    --nn-lightBlue: #eeeeff;
+
+    --nn-transition: all .3s ease;
+    --nn-shadow: 0 23px 21px -8px rgba(255, 255, 255, 0.527);
+    --nn-dark-shadow: 0 14px 21px -8px rgba(1, 1, 1, 0.74) --nn-light-shadow: 1px 4px 5px rgba(116, 116, 116, 0.74);
+    --nn-borrDiv: 10px;
+    --nn-borrBtn: 5px;
+    --nn-padding-btn: 5px 12px;
+}
+
+.main_container {
+    display: grid;
+    place-items: center;
+    background-color: var(--nn-transparent);
+    min-height: 100vh;
+    min-width: 100vw;
+    color: var(--nn-black);
+}
+
+.card_container {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+    position: relative;
+    padding: 10px;
+    /* background-color: rebeccapurple; */
+}
+
+/* menu */
+.menu {
+    position: fixed;
+    bottom: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    width: min(90%, 300px);
+    background-color: var(--nn-black);
+    padding: 10px 2rem;
+    border-radius: 10px;
+}
+
+.menu_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 5px;
+    color: var(--nn-grey);
+    cursor: pointer;
+    width: 80%;
+}
+
+.menu_item.active {
+    color: var(--nn-lightBlue);
+}
+
+.menu_icon {
+    font-size: 1.1rem;
+}
+
+.menu_text {
+    font-size: 80%;
+}
+
+
+@media screen and (max-width: 600px) {
+    .menu {
+        bottom: 2px;
+        padding-block: 7px;
+    }
+
+
+    .menu_icon {
+        font-size: 100%;
+    }
+
+    .menu_text {
+        font-size: 50%;
+    }
+
+}
