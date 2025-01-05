@@ -47,6 +47,7 @@ const HomeComponent = () => {
               action.name.replace(" ", "_").toLowerCase() + "_btn";
             return (
               <button
+              key={action.name}
                 onClick={() => handleAction(action.name)}
                 className={cnn(nn.btn, nn[styleName])}
               >
