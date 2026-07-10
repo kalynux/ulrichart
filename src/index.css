@@ -1,47 +1,43 @@
 :root {
   /* fonts */
-  --font-roboto: 'Roboto', sans-serif;
-  --font-salsa: 'Salsa', sans-serif;
-  --font-poppins: 'Poppins', sans-serif;
-  --font-lato: 'Lato', sans-serif;
+  --font-display: "Poppins", "Space Grotesk", sans-serif;
+  --font-heading: "Space Grotesk", "Poppins", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 
-  /* colors  */
-  --nn-primary: #1f3e72;
-  --nn-secondary: rgba(255, 255, 255, 0.78);
-  --nn-black: #131110;
-  --nn-grey: #b1b1b1;
-  --nn-trans-black: #13111091;
-  --nn-trans-white: #d4d4d4a4;
-  --nn-transparent: #9796b179;
-  --nn-light-blue: #b2c1ff;
-  --nn-blue-light-gradien: linear-gradient(97.05deg, #4066ff 3.76%, #4066ff5c 100%);
-  --nn-orange-gradien: linear-gradient(270deg, #ffb978 0%, #ff922d 100%);
-  --nn-primary-gradien: linear-gradient(270deg, #4066ff 0%, #1f3e72 100%);
-  --nn-primary-gradien: linear-gradient(270deg, #4066ff 0%, #1f3e72 100%);
-  --nn-blue: #4066ff;
-  --nn-lightBlue: #eeeeff;
+  /* base palette */
+  --bg-0: #05060f;
+  --bg-1: #0b0d1c;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --surface-border-strong: rgba(255, 255, 255, 0.18);
 
-  --nn-transition: all .3s ease;
-  --nn-shadow: 0 23px 21px -8px rgba(255, 255, 255, 0.527);
-  --nn-dark-shadow: 0 14px 21px -8px rgba(87, 87, 87, 0.74);
-  --nn-light-shadow: 1px 4px 5px rgba(116, 116, 116, 0.74);
-  --nn-borrDiv: 10px;
-  --nn-borrBtn: 5px;
-  --nn-padding-btn: 5px 12px;
+  /* text */
+  --text: #eef1ff;
+  --text-muted: #a5abcf;
+  --text-faint: #6a7099;
+
+  /* accents */
+  --accent: #7c5cff;
+  --accent-2: #22d3ee;
+  --accent-pink: #f472b6;
+  --gradient-brand: linear-gradient(120deg, #7c5cff 0%, #22d3ee 100%);
+  --gradient-brand-soft: linear-gradient(
+    120deg,
+    rgba(124, 92, 255, 0.9),
+    rgba(34, 211, 238, 0.9)
+  );
+  --gradient-warm: linear-gradient(120deg, #fb923c, #f472b6);
+
+  /* effects */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-glow: 0 24px 60px -20px rgba(124, 92, 255, 0.55);
+  --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+  --ring: 0 0 0 1px var(--surface-border);
 }
-
-*::-webkit-scrollbar {
-  width: 3px;
-  background-color: white;
-  border-radius: 5px;
-}
-
-*::-webkit-scrollbar-thumb {
-  width: 3px;
-  background-color: var(--nn-primary);
-  border-radius: 5px;
-}
-
 
 * {
   padding: 0;
@@ -49,33 +45,101 @@
   outline: none;
   box-sizing: border-box;
   text-decoration: none;
-  font-family: "Lato", sans-serif;
+  -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
 
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--gradient-brand);
+  border-radius: 999px;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
 
 body {
-  display: block;
-  width: 100vw;
-  height: 100%;
-  min-height: 100vh;
-  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--bg-0);
+  background-image: radial-gradient(
+      60rem 60rem at 12% -10%,
+      rgba(124, 92, 255, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 50rem at 100% 0%,
+      rgba(34, 211, 238, 0.2),
+      transparent 55%
+    ),
+    radial-gradient(
+      45rem 45rem at 50% 120%,
+      rgba(244, 114, 182, 0.16),
+      transparent 60%
+    );
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* soft animated aurora layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(124, 92, 255, 0.12),
+    rgba(34, 211, 238, 0.08),
+    rgba(244, 114, 182, 0.12),
+    rgba(124, 92, 255, 0.12)
+  );
+  filter: blur(120px);
+  opacity: 0.7;
+  animation: aurora 22s linear infinite;
+}
+
+@keyframes aurora {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
 }
 
 a {
+  color: var(--accent-2);
   font-weight: 500;
   cursor: pointer;
-  font-style: italic;
-  transition: var(--nn-transition);
+  transition: var(--transition);
 }
 
 a:hover {
-  color: var(--nn-blue);
+  color: var(--text);
 }
 
 img {
-  height: 100px;
-  width: 100ox;
+  display: block;
+  max-width: 100%;
   object-fit: cover;
-  cursor: pointer;
+}
+
+button {
+  font-family: var(--font-body);
 }

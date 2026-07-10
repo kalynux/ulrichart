@@ -1,24 +1,25 @@
-import React, { Children } from "react";
+import PropTypes from "prop-types";
 import nn from "./pageCard.module.css";
 import cnn from "classnames";
 
-const PageCardComponent = ({
-  isActive = false,
-  isNotActive = false,
-  children,
-  style,
-}) => {
+const PageCardComponent = ({ isActive = false, isNotActive = false, children }) => {
   return (
     <div
-      style={style}
       className={cnn(
         nn.container,
-        isNotActive ? nn.in_active : !isActive ? nn.hide : ""
+        isActive ? nn.show : isNotActive ? nn.behind : nn.hide
       )}
+      aria-hidden={!isActive}
     >
-      {children}
+      <div className={nn.inner}>{children}</div>
     </div>
   );
+};
+
+PageCardComponent.propTypes = {
+  isActive: PropTypes.bool,
+  isNotActive: PropTypes.bool,
+  children: PropTypes.node,
 };
 
 export default PageCardComponent;
