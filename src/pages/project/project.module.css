@@ -1,54 +1,55 @@
 .main_container {
   position: relative;
-  min-height: 100%;
+  width: 100%;
   padding: clamp(1.5rem, 3.5vw, 3rem);
 }
 
 .header {
   margin-bottom: 1.8rem;
+  text-align: center;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .title span {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--wax);
 }
 
 .subtitle {
-  margin-top: 0.5rem;
-  color: var(--text-muted);
+  margin: 0.6rem auto 0;
+  color: var(--ink-muted);
   max-width: 52ch;
+  font-style: italic;
+  font-size: 1.05rem;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.3rem;
+  gap: 1.4rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-md);
-  border: 1px solid var(--surface-border);
-  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  background: var(--panel-strong);
   overflow: hidden;
   transition: var(--transition);
-  animation: rise 0.6s ease both;
+  box-shadow: 0 8px 20px -16px rgba(43, 32, 19, 0.6);
 }
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: var(--surface-border-strong);
-  box-shadow: var(--shadow-glow);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card);
 }
 
 .thumb {
@@ -60,6 +61,7 @@
 .thumb img {
   width: 100%;
   height: 100%;
+  filter: sepia(0.4) contrast(0.92) brightness(0.98);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -71,11 +73,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 40%,
-    rgba(5, 6, 15, 0.85)
-  );
+  background: linear-gradient(180deg, transparent 40%, rgba(43, 32, 19, 0.7));
 }
 
 .thumbLink {
@@ -88,10 +86,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(10, 11, 24, 0.7);
-  border: 1px solid var(--surface-border);
-  color: #fff;
-  backdrop-filter: blur(8px);
+  background: var(--panel-strong);
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
   opacity: 0;
   transform: translateY(-6px);
   transition: var(--transition);
@@ -111,14 +108,15 @@
 
 .cardTitle {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .desc {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
 
 .tags {
@@ -130,13 +128,14 @@
 }
 
 .tags li {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
+  letter-spacing: 0.03em;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  color: var(--accent-2);
-  background: rgba(34, 211, 238, 0.1);
-  border: 1px solid rgba(34, 211, 238, 0.25);
+  color: var(--gold);
+  background: rgba(156, 114, 35, 0.12);
+  border: 1px solid rgba(156, 114, 35, 0.4);
 }
 
 .actions {
@@ -150,8 +149,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
   font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   cursor: pointer;
@@ -159,8 +161,9 @@
 }
 
 .primary {
-  color: #0a0a14;
-  background: var(--gradient-brand);
+  color: #f5e8ca;
+  border: 1.5px solid #f0dcae;
+  background: radial-gradient(circle at 30% 20%, #a5402f, var(--wax) 62%, #5f1f18);
 }
 
 .primary:hover {
@@ -169,22 +172,15 @@
 }
 
 .ghost {
-  color: var(--text);
-  border: 1px solid var(--surface-border-strong);
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
   background: transparent;
 }
 
 .ghost:hover {
-  color: #fff;
-  border-color: var(--accent);
+  color: var(--wax);
+  border-color: var(--wax);
   transform: translateY(-2px);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
 }
 
 @media screen and (max-width: 520px) {

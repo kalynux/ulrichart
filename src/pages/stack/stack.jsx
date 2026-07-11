@@ -13,7 +13,6 @@ import {
   reactjsImg,
   sqlImgImg,
 } from "../../assets";
-import FloatingBtnComponent from "../../components/floatingBtn/floatingBtn";
 
 const levelValue = { advanced: 90, intermediate: 65, basic: 35 };
 
@@ -130,8 +129,6 @@ const StackComponent = () => {
           </article>
         ))}
       </div>
-
-      <FloatingBtnComponent />
     </section>
   );
 };
