@@ -2,7 +2,6 @@ import nn from "./project.module.css";
 import { person } from "../../assets";
 import { MdArrowOutward, MdOpenInNew } from "react-icons/md";
 import { FaGithub } from "react-icons/fa";
-import FloatingBtnComponent from "../../components/floatingBtn/floatingBtn";
 
 const projects = [
   {
@@ -92,8 +91,6 @@ const ProjectComponent = () => {
           </article>
         ))}
       </div>
-
-      <FloatingBtnComponent />
     </section>
   );
 };

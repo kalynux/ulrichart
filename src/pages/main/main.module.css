@@ -1,84 +1,33 @@
-.main_container {
+.page {
   position: relative;
-  display: grid;
-  place-items: center;
+  width: 100%;
+}
+
+.panel {
   min-height: 100vh;
   min-height: 100dvh;
-  width: 100%;
-  padding: clamp(1rem, 3vw, 2.5rem);
-}
-
-.card_container {
-  position: relative;
-  width: min(1120px, 100%);
-  height: min(82vh, 760px);
-  perspective: 1600px;
-}
-
-/* bottom navigation */
-.menu {
-  position: fixed;
-  bottom: clamp(0.75rem, 2.5vw, 1.5rem);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 30;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  width: min(92%, 360px);
-  padding: 8px;
-  background: rgba(10, 11, 24, 0.55);
-  border: 1px solid var(--surface-border);
-  border-radius: 999px;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-card);
+  place-items: center;
+  padding: clamp(2.5rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem);
+  /* the "few inches" of empty parchment between windows */
+  margin-block: 26vh;
+  will-change: opacity, transform;
 }
 
-.menu_indicator {
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 8px;
-  width: calc((100% - 16px) / 3);
-  border-radius: 999px;
-  background: var(--gradient-brand);
-  box-shadow: var(--shadow-glow);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 0;
+.panel:first-child {
+  margin-top: 0;
 }
 
-.menu_item {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 8px 0;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: var(--transition);
+.panel:last-child {
+  margin-bottom: 22vh;
 }
 
-.menu_item.active {
-  color: #fff;
+.panelInner {
+  width: min(1080px, 100%);
 }
 
-.menu_icon {
-  font-size: 1.25rem;
-}
-
-.menu_text {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-@media screen and (max-width: 600px) {
-  .card_container {
-    height: min(78vh, 100%);
+@media (max-width: 600px) {
+  .panel {
+    margin-block: 18vh;
   }
 }

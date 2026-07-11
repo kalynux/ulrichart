@@ -1,0 +1,156 @@
+.root {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1.25rem, 4vw, 2.25rem);
+  transform: translateX(-50%);
+  width: 62px;
+  height: 62px;
+  z-index: 60;
+}
+
+/* --- trigger (wax seal) --- */
+.trigger {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--gold-2);
+  color: #f3e6c8;
+  font-size: 1.6rem;
+  cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, #a5402f, var(--wax) 62%, #5f1f18);
+  box-shadow: 0 10px 22px -8px rgba(43, 32, 19, 0.8),
+    inset 0 2px 6px rgba(255, 220, 180, 0.35),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.trigger:hover {
+  transform: scale(1.06);
+}
+
+.root.open .trigger {
+  transform: rotate(90deg);
+}
+
+/* invisible hover bridge: when open, spans the whole fan so moving the
+   cursor from the trigger to an item doesn't cross a gap and collapse it */
+.root.open::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 200px;
+  z-index: 0;
+}
+
+/* --- item ring --- */
+.items {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  z-index: 1;
+}
+
+.itemSlot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.root.open > .items > .itemSlot {
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: var(--delay);
+}
+
+/* --- individual seals --- */
+.item {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-2);
+  color: var(--ink);
+  font-size: 1.25rem;
+  cursor: pointer;
+  background: radial-gradient(circle at 34% 28%, #f3e6c8, #dcc599 70%, #c9ad78);
+  box-shadow: 0 8px 16px -8px rgba(43, 32, 19, 0.75),
+    inset 0 1px 3px rgba(255, 245, 220, 0.7);
+  transition: var(--transition);
+}
+
+.item:hover {
+  color: var(--wax);
+  transform: scale(1.12);
+  border-color: var(--wax);
+  box-shadow: 0 10px 20px -8px rgba(124, 43, 34, 0.7),
+    inset 0 1px 3px rgba(255, 245, 220, 0.8);
+}
+
+.contactBtn {
+  background: radial-gradient(circle at 34% 28%, #c8985a, var(--gold) 68%, #6f4f18);
+  color: #f3e6c8;
+  border-color: #f0dcae;
+}
+
+.contactBtn:hover {
+  color: #fff;
+}
+
+.contactAction {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- contact submenu (anti-clockwise) --- */
+.contactWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  /* 4px gap between adjacent fanned icons */
+  --fan-gap: 4px;
+}
+
+.contactItems {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  list-style: none;
+  z-index: 3;
+}
+
+.contactItems > .itemSlot {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.contactItems.open > .itemSlot {
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: var(--delay);
+}

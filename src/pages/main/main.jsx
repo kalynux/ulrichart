@@ -1,104 +1,98 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import nn from "./main.module.css";
-import cnn from "classnames";
-import Card from "../../components/pageCard/pageCard";
-import { MdCode, MdHomeFilled, MdAccessTimeFilled } from "react-icons/md";
 import HomeComponent from "../home/home";
 import ProjectComponent from "../project/project";
 import StackComponent from "../stack/stack";
+import RadialMenu from "../../components/radialMenu/radialMenu";
+import { MdHomeFilled, MdAutoStories, MdCode } from "react-icons/md";
 
-const menuItems = [
-  { icon: <MdHomeFilled className={nn.menu_icon} />, title: "Home" },
-  { icon: <MdAccessTimeFilled className={nn.menu_icon} />, title: "Projects" },
-  { icon: <MdCode className={nn.menu_icon} />, title: "Stack" },
+const sections = [
+  { key: "home", label: "Home", Comp: HomeComponent, icon: <MdHomeFilled /> },
+  { key: "projects", label: "Projects", Comp: ProjectComponent, icon: <MdAutoStories /> },
+  { key: "stack", label: "Stack", Comp: StackComponent, icon: <MdCode /> },
 ];
-
-const cards = [
-  { card: "Home", content: <HomeComponent /> },
-  { card: "Projects", content: <ProjectComponent /> },
-  { card: "Stack", content: <StackComponent /> },
-];
-
-const NAV_LOCK_MS = 850;
 
 const MainContainer = () => {
-  const [menuActive, setMenuActive] = useState("Home");
-
-  const targetIndex = menuItems.findIndex((item) => item.title === menuActive);
-
-  const containerRef = useRef(null);
-  const lockRef = useRef(false);
-  // keep the latest active index available to the (once-bound) wheel handler
-  const indexRef = useRef(targetIndex);
-  indexRef.current = targetIndex;
+  const panelRefs = useRef([]);
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return undefined;
+    let raf = 0;
 
-    const handleWheel = (event) => {
-      const dir = event.deltaY > 0 ? 1 : event.deltaY < 0 ? -1 : 0;
-      if (!dir) return;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const center = vh / 2;
+      const fade = vh * 0.55;
 
-      // if the active section's own content can still scroll, let it.
-      const scroller = el.querySelector('[data-active="true"] [data-scroll]');
-      if (scroller) {
-        const canScroll = scroller.scrollHeight > scroller.clientHeight + 1;
-        const atTop = scroller.scrollTop <= 0;
-        const atBottom =
-          scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
-        if (canScroll && ((dir > 0 && !atBottom) || (dir < 0 && !atTop))) {
-          return;
-        }
-      }
+      panelRefs.current.forEach((el) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
 
-      event.preventDefault();
-      if (lockRef.current) return;
+        // distance of the viewport centre from the panel body (0 while inside)
+        let d = 0;
+        if (center < rect.top) d = rect.top - center;
+        else if (center > rect.bottom) d = center - rect.bottom;
 
-      const next = indexRef.current + dir;
-      if (next < 0 || next > cards.length - 1) return;
+        const opacity = Math.max(0, Math.min(1, 1 - d / fade));
 
-      lockRef.current = true;
-      setMenuActive(menuItems[next].title);
-      window.setTimeout(() => {
-        lockRef.current = false;
-      }, NAV_LOCK_MS);
+        // leaving upward -> drift up; still below -> rise from the bottom
+        let dir = 0;
+        if (rect.bottom < center) dir = -1;
+        else if (rect.top > center) dir = 1;
+
+        const ty = dir * (1 - opacity) * 72;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+      });
     };
 
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    return () => el.removeEventListener("wheel", handleWheel);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
-  return (
-    <div className={nn.main_container}>
-      <div className={nn.card_container} ref={containerRef}>
-        {cards.map((card, i) => (
-          <Card key={card.card} offset={i - targetIndex}>
-            {card.content}
-          </Card>
-        ))}
-      </div>
+  const navigate = (key) => {
+    const idx = sections.findIndex((s) => s.key === key);
+    panelRefs.current[idx]?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  };
 
-      <nav className={nn.menu}>
-        <span
-          className={nn.menu_indicator}
-          style={{ transform: `translateX(${targetIndex * 100}%)` }}
-        />
-        {menuItems.map((item) => (
-          <button
-            key={item.title}
-            type="button"
-            onClick={() => setMenuActive(item.title)}
-            className={cnn(
-              nn.menu_item,
-              item.title === menuActive ? nn.active : ""
-            )}
+  const menuSections = sections.map((s) => ({
+    key: s.key,
+    label: s.label,
+    icon: s.icon,
+  }));
+
+  return (
+    <div className={nn.page}>
+      {sections.map((s, i) => {
+        const Comp = s.Comp;
+        return (
+          <section
+            key={s.key}
+            id={s.key}
+            ref={(el) => (panelRefs.current[i] = el)}
+            className={nn.panel}
           >
-            {item.icon}
-            <span className={nn.menu_text}>{item.title}</span>
-          </button>
-        ))}
-      </nav>
+            <div className={nn.panelInner}>
+              <Comp />
+            </div>
+          </section>
+        );
+      })}
+
+      <RadialMenu sections={menuSections} onNavigate={navigate} />
     </div>
   );
 };
