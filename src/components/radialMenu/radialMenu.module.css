@@ -35,6 +35,19 @@
   transform: rotate(90deg);
 }
 
+/* invisible hover bridge: when open, spans the whole fan so moving the
+   cursor from the trigger to an item doesn't cross a gap and collapse it */
+.root.open::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 200px;
+  z-index: 0;
+}
+
 /* --- item ring --- */
 .items {
   position: absolute;
