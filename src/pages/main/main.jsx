@@ -1,92 +1,106 @@
-import React, { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import nn from "./main.module.css";
 import cnn from "classnames";
 import Card from "../../components/pageCard/pageCard";
-import { person } from "../../assets";
-import { MdCode, MdDownload, MdPhone } from "react-icons/md";
-import { MdWhatsapp } from "react-icons/md";
-import { MdHomeFilled } from "react-icons/md";
-import { MdDock } from "react-icons/md";
-import { MdTimeToLeave } from "react-icons/md";
-import { MdAccessTimeFilled } from "react-icons/md";
+import { MdCode, MdHomeFilled, MdAccessTimeFilled } from "react-icons/md";
 import HomeComponent from "../home/home";
 import ProjectComponent from "../project/project";
 import StackComponent from "../stack/stack";
 
+const menuItems = [
+  { icon: <MdHomeFilled className={nn.menu_icon} />, title: "Home" },
+  { icon: <MdAccessTimeFilled className={nn.menu_icon} />, title: "Projects" },
+  { icon: <MdCode className={nn.menu_icon} />, title: "Stack" },
+];
+
+const cards = [
+  { card: "Home", content: <HomeComponent /> },
+  { card: "Projects", content: <ProjectComponent /> },
+  { card: "Stack", content: <StackComponent /> },
+];
+
+const NAV_LOCK_MS = 850;
+
 const MainContainer = () => {
   const [menuActive, setMenuActive] = useState("Home");
 
-  const cards = [
-    { card: "Home", isActive: true, content: <HomeComponent/>},
-    { card: "Project", isActive: false, content: <ProjectComponent /> },
-    { card: "Stack", isActive: false, content: <StackComponent /> },
-  ];
+  const targetIndex = menuItems.findIndex((item) => item.title === menuActive);
 
-  const menuItems = [
-    {
-      icon: <MdHomeFilled className={nn.menu_icon} />,
-      title: "Home",
-      isActive: true,
-    },
-    {
-      icon: <MdAccessTimeFilled className={nn.menu_icon} />,
-      title: "Project",
-      isActive: false,
-    },
-    {
-      icon: <MdCode className={nn.menu_icon} />,
-      title: "Stack",
-      isActive: false,
-    },
-  ];
+  const containerRef = useRef(null);
+  const lockRef = useRef(false);
+  // keep the latest active index available to the (once-bound) wheel handler
+  const indexRef = useRef(targetIndex);
+  indexRef.current = targetIndex;
 
-  const handleMenuClick = (item) => {
-    setMenuActive(item);
-  };
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+
+    const handleWheel = (event) => {
+      const dir = event.deltaY > 0 ? 1 : event.deltaY < 0 ? -1 : 0;
+      if (!dir) return;
+
+      // if the active section's own content can still scroll, let it.
+      const scroller = el.querySelector('[data-active="true"] [data-scroll]');
+      if (scroller) {
+        const canScroll = scroller.scrollHeight > scroller.clientHeight + 1;
+        const atTop = scroller.scrollTop <= 0;
+        const atBottom =
+          scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+        if (canScroll && ((dir > 0 && !atBottom) || (dir < 0 && !atTop))) {
+          return;
+        }
+      }
+
+      event.preventDefault();
+      if (lockRef.current) return;
+
+      const next = indexRef.current + dir;
+      if (next < 0 || next > cards.length - 1) return;
+
+      lockRef.current = true;
+      setMenuActive(menuItems[next].title);
+      window.setTimeout(() => {
+        lockRef.current = false;
+      }, NAV_LOCK_MS);
+    };
+
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, []);
 
   return (
     <div className={nn.main_container}>
-      <div className={nn.card_container}>
-        {cards.map((card, i) => {
-          const targetIndex = menuItems.findIndex(
-            (item) => item.title === menuActive
-          );
-          return (
-            <Card
-              style={{ position: "absolute", top: "10px" }}
-              isNotActive={
-                targetIndex > i
-                  ? card.card === cards[targetIndex - 1].card
-                  : false
-              }
-              isActive={card.card === menuActive}
-              key={i}
-            >
-              {card.content}
-            </Card>
-          );
-        })}
+      <div className={nn.card_container} ref={containerRef}>
+        {cards.map((card, i) => (
+          <Card key={card.card} offset={i - targetIndex}>
+            {card.content}
+          </Card>
+        ))}
       </div>
-      <div className={nn.menu}>
-        {menuItems.map((item, i) => {
-          return (
-            <div
-              key={i}
-              onClick={() => handleMenuClick(item.title)}
-              className={cnn(
-                nn.menu_item,
-                item.title === menuActive ? nn.active : ""
-              )}
-            >
-              {item.icon}
-              <div className={nn.menu_text}>{item.title}</div>
-            </div>
-          );
-        })}
-      </div>
+
+      <nav className={nn.menu}>
+        <span
+          className={nn.menu_indicator}
+          style={{ transform: `translateX(${targetIndex * 100}%)` }}
+        />
+        {menuItems.map((item) => (
+          <button
+            key={item.title}
+            type="button"
+            onClick={() => setMenuActive(item.title)}
+            className={cnn(
+              nn.menu_item,
+              item.title === menuActive ? nn.active : ""
+            )}
+          >
+            {item.icon}
+            <span className={nn.menu_text}>{item.title}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 };
-
 
 export default MainContainer;

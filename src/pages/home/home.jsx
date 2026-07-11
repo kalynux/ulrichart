@@ -1,63 +1,101 @@
-import React from "react";
 import nn from "./home.module.css";
-import cnn from "classnames";
 import { person } from "../../assets";
-import { MdDownload, MdPhone, MdWhatsapp } from "react-icons/md";
+import { MdDownload, MdPhone, MdOutlineWavingHand } from "react-icons/md";
+import { FaWhatsapp, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import utils from "../../functions/utils/utils";
 
-const actions = [
-  { icon: <MdDownload color="var(--nn-black)" />, name: "Download CV" },
-  { icon: <MdPhone color="var(--nn-black)" />, name: "Call" },
-  { icon: <MdWhatsapp color="var(--nn-black)" />, name: "Message" },
+const stats = [
+  { value: "3+", label: "Years coding" },
+  { value: "10+", label: "Technologies" },
+  { value: "20+", label: "Projects" },
+];
+
+const socials = [
+  { icon: <FaGithub />, label: "GitHub", href: "https://github.com/kalynux" },
+  {
+    icon: <FaLinkedinIn />,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+  },
+  {
+    icon: <FaWhatsapp />,
+    label: "WhatsApp",
+    href: "https://wa.me/237672745831",
+  },
 ];
 
 const HomeComponent = () => {
-  const handleAction = (type) => {
-    if (type === "Call") {
-      window.open("tel:672745831");
-    } else if (type === "Message") {
-      window.open("https://wa.me/237672745831");
-    } else {
-      utils.downloadCV();
-    }
-  };
   return (
-    <div className={nn.container}>
-      <div className={nn.titles}>
-        <h6>Hello! I am</h6>
-        <h4>Fante Ulrich</h4>
-        <h3>Junior Web App Developer</h3>
+    <section className={nn.container}>
+      <div className={nn.intro}>
+        <span className={nn.greeting}>
+          <MdOutlineWavingHand className={nn.wave} /> Hello, I&apos;m
+        </span>
+
+        <h1 className={nn.name}>Fante Ulrich</h1>
+
+        <h2 className={nn.role}>
+          Web Application <span>Developer</span>
+        </h2>
+
+        <p className={nn.bio}>
+          I craft clean, responsive web experiences from front to back —
+          turning ideas into fast, accessible interfaces backed by reliable
+          APIs. Always learning, always shipping.
+        </p>
+
+        <div className={nn.actions}>
+          <button
+            type="button"
+            className={nn.primaryBtn}
+            onClick={() => utils.downloadCV()}
+          >
+            <MdDownload /> Download CV
+          </button>
+          <button
+            type="button"
+            className={nn.ghostBtn}
+            onClick={() => window.open("tel:+237672745831")}
+          >
+            <MdPhone /> Get in touch
+          </button>
+        </div>
+
+        <div className={nn.socials}>
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={s.label}
+              className={nn.social}
+            >
+              {s.icon}
+            </a>
+          ))}
+        </div>
       </div>
-      <div className={nn.body_container}>
-        <div className={nn.img_container}>
-          {/* <div className={cnn(nn.pointer, nn.p1)}></div>
-          <div className={cnn(nn.pointer, nn.p2)}></div> */}
-          <img className={nn.my_img} src={person} alt="me" />
-          <div className={nn.img_card}>
-            <div className={nn.card_text}>
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Culpa
-              sunt doloremque ad dicta dignissimos soluta ex cupiditate rerum
-            </div>
-            <img className={nn.profile_pic} src={person} alt="me" />
+
+      <div className={nn.showcase}>
+        <div className={nn.avatarWrap}>
+          <div className={nn.avatarGlow} />
+          <img className={nn.avatar} src={person} alt="Fante Ulrich" />
+          <div className={nn.badge}>
+            <span className={nn.dot} /> Available for work
           </div>
         </div>
-        <div className={nn.btns}>
-          {actions.map((action, i) => {
-            const styleName =
-              action.name.replace(" ", "_").toLowerCase() + "_btn";
-            return (
-              <button
-              key={action.name}
-                onClick={() => handleAction(action.name)}
-                className={cnn(nn.btn, nn[styleName])}
-              >
-                {action.name} {action.icon}
-              </button>
-            );
-          })}
+
+        <div className={nn.stats}>
+          {stats.map((s) => (
+            <div key={s.label} className={nn.stat}>
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
